@@ -5,7 +5,7 @@
 
 A self-releasing family organizer app (A.K.A household manager) where you can manage your family's calendar events and tasks.      
 
-Matron is unique that it is both the app you use and the coding agent that lets you customize the program to fit your needs.    
+Matron is unique in that it is both the app you use and the coding agent that lets you customize the program to fit your needs.    
 Matron can deploy changes to itself upon request, and you can review the changes in the app itself.
 
 https://github.com/user-attachments/assets/3ed03702-e299-4a86-97f8-d64aade773f2
