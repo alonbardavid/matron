@@ -69,7 +69,8 @@ edit in place, never append history.
 - **Published docs read as documentation.** A page is about a feature or a task, not a
   screen: one or two sentences on what it is for, then how to do it under task headings, in a
   member's words. Keep it short. A fact lives on one page; other pages link to it. A new page
-  sets `title`, `parent` and `nav_order` in its front matter.
+  sets `title`, `parent` and `nav_order` in its front matter. Pictures live on the
+  `docs-assets` branch on GitHub and are linked by raw URL, never committed here.
 - Use `pnpm` (and `pnpx`), never `npm`/`npx`.
 
 ## Traps

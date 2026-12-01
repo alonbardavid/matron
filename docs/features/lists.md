@@ -8,7 +8,7 @@ nav_order: 2
 
 Lists keep track of the shopping, the chores, or anything else. A list holds items that are ticked off when done, and can be [shared](sharing.md) with the people who take part.
 
-![The Lists page: one card per list](../images/lists.png)
+![The Lists page: one card per list](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/lists.png)
 
 ## Creating a list
 
@@ -24,7 +24,7 @@ Type into **Add an item**. Open an item to add:
 
 Tick an item's box when it is done. Done items move under **Completed**.
 
-![A list, with due days and assignees](../images/list.png)
+![A list, with due days and assignees](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/list.png)
 
 ## Ordering and nesting
 

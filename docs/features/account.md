@@ -8,7 +8,7 @@ nav_order: 8
 
 **Settings** holds what is yours alone.
 
-![The Settings page](../images/user-settings.png)
+![The Settings page](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/user-settings.png)
 
 | Setting        | What you can change                                 |
 | -------------- | --------------------------------------------------- |

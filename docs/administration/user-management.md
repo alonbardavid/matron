@@ -8,7 +8,7 @@ nav_order: 1
 
 A Matron deployment is a closed group. Nobody signs up: an owner or an admin adds each member, and there are no pages for people outside the household.
 
-![The Users page](../images/users.png)
+![The Users page](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/users.png)
 
 ## Adding a member
 

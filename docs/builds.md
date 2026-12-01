@@ -9,7 +9,7 @@ A build changes Matron itself. You describe a change in a chat, a coding agent b
 
 Builds are for owners and admins.
 
-![The Builds page on a branch: one build, ready, with Chat, Abandon, Review and Merge](images/builds.png)
+![The Builds page on a branch: one build, ready, with Chat, Abandon, Review and Merge](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/builds.png)
 
 ## Asking for a change
 

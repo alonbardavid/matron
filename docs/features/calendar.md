@@ -8,7 +8,7 @@ nav_order: 1
 
 The calendar holds the household's events. You see your own events and the ones [shared](sharing.md) with you, each in the colour of its calendar.
 
-![The calendar's week view, events coloured by calendar](../images/calendar.png)
+![The calendar's week view, events coloured by calendar](https://raw.githubusercontent.com/alonbardavid/matron/docs-assets/calendar.png)
 
 ## Creating an event
 
