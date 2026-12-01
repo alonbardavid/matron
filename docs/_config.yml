@@ -7,6 +7,10 @@ remote_theme: just-the-docs/just-the-docs@v0.10.1
 # Where Pages serves the site. Change both for a custom domain.
 url: https://alonbardavid.github.io
 baseurl: /matron
+callouts:
+  warning:
+    title: Warning
+    color: red
 aux_links:
   GitHub: https://github.com/alonbardavid/matron
 # How the app is built: read on GitHub, not part of the site.

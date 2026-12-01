@@ -12,7 +12,8 @@ Deploy once from your machine. After that the app releases its own changes.
 
 - A Cloudflare account on the Workers Paid plan.
 - Anthropic models through Cloudflare AI Gateway.
-- On your machine: Node 22+, pnpm 10+, Docker.
+- On your machine: Node 22+ and pnpm 10+.
+- [Docker](https://docs.docker.com/get-started/get-docker/), installed and running. The deploy builds the builder image with it.
 
 ## Steps
 

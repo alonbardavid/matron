@@ -7,6 +7,8 @@ nav_order: 4
 
 Changing the app from inside it. For owners and admins.
 
+![The Builds page on a branch: one build, ready, with Chat, Abandon, Review and Merge](images/builds.png)
+
 1. **Ask.** The Build button opens the build chat. Describe the change.
    - A planner writes a plan.
    - When the request says enough, the build starts at once. Otherwise the planner asks what is open and waits for a yes.

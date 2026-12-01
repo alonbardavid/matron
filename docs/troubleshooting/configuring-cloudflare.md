@@ -42,3 +42,34 @@ Every model call goes through the account's `default` AI Gateway, with the app's
 
 - Deploy with `--origin https://your.domain`, every time.
 - Add the domain to the Worker in the dashboard. The deploy does not.
+
+## Variables and secrets
+
+What the Worker's settings list in the dashboard, under Variables and Secrets.
+
+| Name                                       | Kind     | For                                                                   | Set                                                     |
+| ------------------------------------------ | -------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`                     | Secret   | The [API token](#api-token).                                          | By you: `WORKER_API_TOKEN` at a deploy.                 |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Secret   | The Google Calendar import.                                           | By you: [App settings](../management/configuration.md). |
+| `GOOGLE_PLACES_API_KEY`                    | Secret   | Location suggestions.                                                 | By you: App settings.                                   |
+| `BETTER_AUTH_SECRET`                       | Secret   | Signing members' sign-ins.                                            | Automatic, at the first deploy.                         |
+| `SIGNING_KEY`                              | Secret   | Signing who a request is from, between the router and the app.        | Automatic, at the first deploy.                         |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`    | Secret   | The key pair that sends [reminders](../application/pwa.md#reminders). | Automatic, at the first deploy.                         |
+| `APP_ORIGIN`                               | Variable | The app's address: sign-in, links, Google's redirect.                 | Automatic, at every deploy. `--origin` overrides it.    |
+| `WORKER_NAME`                              | Variable | The name of the Worker and of its database, bucket and repository.    | Automatic, at every deploy: `matron`, or `--name`.      |
+| `CLOUDFLARE_ACCOUNT_ID`                    | Variable | The account its Cloudflare calls and the AI Gateway belong to.        | Automatic, at every deploy.                             |
+| `WORKER_ROLE`                              | Variable | `router` on production, `application` on a branch.                    | Automatic, at every deploy.                             |
+| `BUILDER_IMAGE`                            | Variable | The builder image in use.                                             | Automatic, at every deploy.                             |
+| `NODE_ENV`                                 | Variable | Always `production`.                                                  | Automatic, at every deploy.                             |
+
+- **Automatic secrets** are made once. Later deploys keep them.
+- **A new push key pair** unsubscribes every device. Do not replace it.
+- **Branches** get every variable, and every secret but the push key pair.
+- **A secret set by hand** goes in both places, or branches lack it:
+
+  ```sh
+  wrangler secret put <NAME> --name <worker>
+  wrangler preview base-config secret put <NAME> --worker-name <worker>
+  ```
+
+- [What a deploy reads from your shell](https://github.com/alonbardavid/matron/blob/main/docs/deployment.md#what-pnpm-run-deploy-does).

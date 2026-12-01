@@ -7,14 +7,17 @@ permalink: /
 
 # Matron
 
-A self-releasing family organizer: the app your household uses, and the coding agent that changes it.
+{: .warning }
+This is a POC and not production ready. Expect bugs and frequent breaking changes. Use at your own risk.
 
-> Proof of concept. Expect bugs and breaking changes.
+A self-releasing family organizer app (A.K.A household manager) where you can manage your family's calendar events and tasks.
 
-- **Organize.** A shared [calendar](../application/calendar.md), [lists](../application/lists.md), [reminders](../application/pwa.md#reminders) and an [assistant](../application/conversations.md), for one household.
-- **Change it from inside.** Ask for a feature, try it on a branch with a copy of your data, merge it for everyone. See [Builds](../builds.md).
-- **Own it.** One Cloudflare Worker on your own account. See [Architecture](architecture.md).
+Matron is unique in that it is both the app you use and the coding agent that lets you customize the program to fit your needs.
+Matron can deploy changes to itself upon request, and you can review the changes in the app itself.
 
-[Watch the demo](https://github.com/user-attachments/assets/3ed03702-e299-4a86-97f8-d64aade773f2) (2 minutes).
+<video controls playsinline preload="none" width="100%" poster="{{ '/images/demo-poster.jpg' | relative_url }}" src="https://github.com/user-attachments/assets/3ed03702-e299-4a86-97f8-d64aade773f2"></video>
 
-Next: [Installation](installation.md).
+- [Installation](installation.md)
+- [What the app does](../application/index.md)
+- [Changing it with Builds](../builds.md)
+- [How it runs on Cloudflare](architecture.md)
