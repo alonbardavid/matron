@@ -8,6 +8,9 @@ remote_theme: just-the-docs/just-the-docs@v0.10.1
 url: https://alonbardavid.github.io
 baseurl: /matron
 callouts:
+  note:
+    title: Note
+    color: blue
   warning:
     title: Warning
     color: red

@@ -3,20 +3,24 @@
 // under one of these folders joins them.
 const pages = import.meta.glob<string>(
   [
-    "../../../docs/application/*.md",
-    "../../../docs/management/*.md",
+    "../../../docs/features/*.md",
     "../../../docs/builds.md",
-    "../../../docs/troubleshooting/*.md",
+    "../../../docs/administration/*.md",
   ],
   { query: "?raw", import: "default", eager: true },
 );
 
-/** A docs page as a prompt reads it: without its front matter and its pictures. */
+/** A docs page as a prompt reads it: no front matter, pictures, callout marks or padding. */
 function forPrompt(page: string): string {
-  return page
-    .replace(/^---\n[\s\S]*?\n---\n/, "")
-    .replace(/^!\[[^\]]*\]\([^)]*\)\n?/gm, "")
-    .trim();
+  return (
+    page
+      .replace(/^---\n[\s\S]*?\n---\n/, "")
+      .replace(/^(!\[[^\]]*\]\([^)]*\)|\{:[^}]*\})\n?/gm, "")
+      // A table's padding is for people reading the file.
+      .replace(/ {2,}\|/g, " |")
+      .replace(/-{4,}/g, "---")
+      .trim()
+  );
 }
 
 export const productGuide = Object.keys(pages)

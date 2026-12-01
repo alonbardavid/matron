@@ -2,7 +2,7 @@
 
 Matron is one Cloudflare Worker with three parts. The **router** signs people in and decides which branch of the code answers a request. The **builder** changes the code and releases it. The **application** is the household app itself: every page a member sees and every procedure under `/api/app/*`.
 
-This page is about the application: where it runs, how a feature is laid out, what it gets from the router, and what a change made from inside the app can and cannot do. What the app does is in the published docs, from [application](application/index.md) on. The router and the builder are in [router-architecture.md](router-architecture.md). The rules for writing the code are in [`CLAUDE.md`](../CLAUDE.md).
+This page is about the application: where it runs, how a feature is laid out, what it gets from the router, and what a change made from inside the app can and cannot do. What the app does is in the published docs, from [features](features/index.md) on. The router and the builder are in [router-architecture.md](router-architecture.md). The rules for writing the code are in [`CLAUDE.md`](../CLAUDE.md).
 
 ## Where it runs
 
@@ -88,7 +88,7 @@ A file row records the key, the type, who uploaded it and its visibility. Files 
 
 ## The assistant
 
-`AskSessionObject` (`backend/ask/src/ask-object.ts`) is a Think agent, one per conversation, named by the ask session id, on the branch the conversation was started on (the socket's URL names the branch; `proxy.ts` refuses another branch's conversation). Its tools (`tools.ts`) wrap the lists, calendar and household services as the connected user, so a tool can do no more than the user could in the app, plus `query_database`, one read-only SELECT checked by `sql-guard.ts` against the tables the user's role may read. A new service is also a new tool there. Its prompt (`prompts/system.md`) carries [app-product-guide.md](app-product-guide.md) in full, so it can say what the app does and where.
+`AskSessionObject` (`backend/ask/src/ask-object.ts`) is a Think agent, one per conversation, named by the ask session id, on the branch the conversation was started on (the socket's URL names the branch; `proxy.ts` refuses another branch's conversation). Its tools (`tools.ts`) wrap the lists, calendar and household services as the connected user, so a tool can do no more than the user could in the app, plus `query_database`, one read-only SELECT checked by `sql-guard.ts` against the tables the user's role may read. A new service is also a new tool there. Its prompt (`prompts/system.md`) carries the published docs in full (`backend/commons/src/product-guide.ts`), so it can say what the app does and where.
 
 The model is the household's assistant setting, one of Anthropic's models. `models/gateway.ts` reaches it through the account's AI Gateway with the Worker's token, so the household's stored provider key applies. A Preview holds the token too, so a branch's assistant takes the same route.
 

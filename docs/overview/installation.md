@@ -1,6 +1,6 @@
 ---
 title: Installation
-parent: Getting started
+parent: Overview
 nav_order: 1
 ---
 
@@ -33,13 +33,13 @@ Deploy once from your machine. After that the app releases its own changes.
 
    Several accounts: also `export CLOUDFLARE_ACCOUNT_ID=...`.
 
-3. Create the app's [API token](../troubleshooting/configuring-cloudflare.md#api-token) and export it.
+3. Create the app's [API token](../administration/configuring-cloudflare.md#api-token) and export it.
 
    ```sh
    export WORKER_API_TOKEN=...
    ```
 
-4. Give the [AI Gateway](../troubleshooting/configuring-cloudflare.md#ai-gateway) access to Anthropic.
+4. Give the [AI Gateway](../administration/configuring-cloudflare.md#ai-gateway) access to Anthropic.
 
 5. Start Docker and deploy.
 
@@ -50,7 +50,7 @@ Deploy once from your machine. After that the app releases its own changes.
    - Creates the database, the file bucket, the code repository and the builder image.
    - Asks for the owner's email, name and password.
    - `--name <worker>` names the Worker (default `matron`).
-   - `--origin https://...` sets a [custom domain](../troubleshooting/configuring-cloudflare.md#custom-domain).
+   - `--origin https://...` sets a [custom domain](../administration/configuring-cloudflare.md#custom-domain).
    - [Every flag, and what to do when the deploy stops](https://github.com/alonbardavid/matron/blob/main/docs/deployment.md).
 
-6. Open the printed URL, sign in as the owner, and [add the household](../management/user-management.md).
+6. Open the printed URL, sign in as the owner, and [add the household](../administration/user-management.md).

@@ -48,7 +48,7 @@ Installing Matron means deploying it once from your machine. After that the app 
    ```
 
 3. Create a Cloudflare API token for the app itself at <https://dash.cloudflare.com/profile/api-tokens>
-   with the permissions listed in [Configuring Cloudflare](docs/troubleshooting/configuring-cloudflare.md#api-token),
+   with the permissions listed in [Configuring Cloudflare](docs/administration/configuring-cloudflare.md#api-token),
    and export it for the first deploy:
 
    ```sh

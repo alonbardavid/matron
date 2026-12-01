@@ -5,7 +5,15 @@ import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default defineConfig(
-  { ignores: ["**/dist/", "**/node_modules/", "**/.wrangler/", "apps/backend/public/"] },
+  {
+    ignores: [
+      "**/dist/",
+      "**/node_modules/",
+      "**/.wrangler/",
+      "apps/backend/public/",
+      ".docs-site/",
+    ],
+  },
   eslint.configs.recommended,
   tseslint.configs.recommended,
   {

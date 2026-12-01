@@ -11,8 +11,8 @@ parts fit together is in [router-architecture.md](router-architecture.md).
 
 ## Before the first deploy
 
-The steps are in [Installation](getting-started/installation.md); the Worker's token and the AI
-Gateway are in [Configuring Cloudflare](troubleshooting/configuring-cloudflare.md). Beyond them:
+The steps are in [Installation](overview/installation.md); the Worker's token and the AI
+Gateway are in [Configuring Cloudflare](administration/configuring-cloudflare.md). Beyond them:
 
 - The deploy runs with wrangler's login because it creates the database, the bucket, the
   Artifacts repository and the builder image, which the Worker's own token is not allowed to.
@@ -31,7 +31,7 @@ keeps unless `WORKER_API_TOKEN` names another.
 The token is stored on the Worker on purpose. The router reaches the models, sets the household
 secrets and reads Troubleshooting with it, and hands it to the builder container, which creates
 branch databases and deploys Previews and production with it. Its permissions are listed in
-[Configuring Cloudflare](troubleshooting/configuring-cloudflare.md#api-token).
+[Configuring Cloudflare](administration/configuring-cloudflare.md#api-token).
 
 ## Deploying again
 
