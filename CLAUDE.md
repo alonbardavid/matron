@@ -1,9 +1,9 @@
 # Matron — project rules
 
 Matron is a self-releasing household organizer: one Cloudflare Worker that is router,
-application and builder at once. `docs/app-product-guide.md` says what the app does,
-`docs/app-architecture.md` how the application is built, and `docs/router-architecture.md` how
-the router and the builder are; `SELF-RELEASING-GUIDE.md` explains the self-releasing pattern.
+application and builder at once. The published docs (`docs/application`, `docs/management`,
+`docs/builds.md`, `docs/troubleshooting`) say what the app does, `docs/app-architecture.md` how
+the application is built, and `docs/router-architecture.md` how the router and the builder are; `SELF-RELEASING-GUIDE.md` explains the self-releasing pattern.
 Read the one you are working in before changing it. This file is a rulebook: keep it short,
 edit in place, never append history.
 
@@ -60,11 +60,15 @@ edit in place, never append history.
   save. Tab reaches every field and button in visual order: no `tabIndex` above 0, no
   clickable `div`s, and a popover with controls in it sets `trapFocus` and `returnFocus`.
   Controls that act at once (a filter, a toggle) are not forms.
-- **Docs change with the code.** A change to what members can do updates
-  `docs/app-product-guide.md` in the same change; a change to how the application or the
-  router is built updates `docs/app-architecture.md` or `docs/router-architecture.md`. The
-  planner's prompt carries the first two in full and the assistant's the product guide, so a
-  stale sentence there misleads every plan and answer.
+- **Docs change with the code.** A change to what members can do updates its page of the
+  published docs in the same change; a change to how the application or the router is built
+  updates `docs/app-architecture.md` or `docs/router-architecture.md`. The planner's and the
+  assistant's prompts carry the published pages in full (`backend/commons/src/product-guide.ts`),
+  and the planner's the application architecture, so a stale sentence there misleads every
+  plan and answer.
+- **Published docs stay short.** Bullets and short phrases, in a member's words. A fact lives
+  on one page; other pages link to it. A new page sets `title`, `parent` and `nav_order` in
+  its front matter.
 - Use `pnpm` (and `pnpx`), never `npm`/`npx`.
 
 ## Traps

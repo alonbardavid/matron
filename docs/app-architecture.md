@@ -2,7 +2,7 @@
 
 Matron is one Cloudflare Worker with three parts. The **router** signs people in and decides which branch of the code answers a request. The **builder** changes the code and releases it. The **application** is the household app itself: every page a member sees and every procedure under `/api/app/*`.
 
-This page is about the application: where it runs, how a feature is laid out, what it gets from the router, and what a change made from inside the app can and cannot do. What the app does is in [app-product-guide.md](app-product-guide.md). The router and the builder are in [router-architecture.md](router-architecture.md). The rules for writing the code are in [`CLAUDE.md`](../CLAUDE.md).
+This page is about the application: where it runs, how a feature is laid out, what it gets from the router, and what a change made from inside the app can and cannot do. What the app does is in the published docs, from [application](application/index.md) on. The router and the builder are in [router-architecture.md](router-architecture.md). The rules for writing the code are in [`CLAUDE.md`](../CLAUDE.md).
 
 ## Where it runs
 

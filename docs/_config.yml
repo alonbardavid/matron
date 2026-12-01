@@ -1,0 +1,16 @@
+# The docs site: GitHub Pages builds this folder itself (Settings > Pages > Deploy from a
+# branch: main, /docs). A page's front matter places it in the sidebar.
+# `pnpm docs:preview` builds it the same way and serves http://localhost:4000/matron/.
+title: Matron
+description: A self-releasing family organizer
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+# Where Pages serves the site. Change both for a custom domain.
+url: https://alonbardavid.github.io
+baseurl: /matron
+aux_links:
+  GitHub: https://github.com/alonbardavid/matron
+# How the app is built: read on GitHub, not part of the site.
+exclude:
+  - app-architecture.md
+  - router-architecture.md
+  - deployment.md

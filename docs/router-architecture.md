@@ -2,7 +2,7 @@
 
 Matron is one Cloudflare Worker with three parts. The **router** signs people in and decides which branch of the code answers a request. The **builder** changes the code and releases it. The **application** is the household app itself.
 
-This page is about the router and the builder: everything that makes the app self-releasing. [`SELF-RELEASING-GUIDE.md`](../SELF-RELEASING-GUIDE.md) explains the pattern and how each part behaves; this page says where Matron's code for it is and how a request moves through it. The application is in [app-architecture.md](app-architecture.md), what it does in [app-product-guide.md](app-product-guide.md), and deploying in [deployment.md](deployment.md).
+This page is about the router and the builder: everything that makes the app self-releasing. [`SELF-RELEASING-GUIDE.md`](../SELF-RELEASING-GUIDE.md) explains the pattern and how each part behaves; this page says where Matron's code for it is and how a request moves through it. The application is in [app-architecture.md](app-architecture.md), what it does in the published docs, from [application](application/index.md) on, and deploying in [deployment.md](deployment.md).
 
 | Part        | Runs                                               | Code                                                             |
 | ----------- | -------------------------------------------------- | ---------------------------------------------------------------- |
@@ -81,7 +81,7 @@ flowchart LR
 
 The chat is a WebSocket to the session's `BuildSessionObject` (`backend/arch-sessions/src/session-object.ts`), a Think agent like the assistant's, named by the session id. The planner is its model, through the gateway on the household's builder-model setting, with the repository tools (`backend/arch-planner/src/tools.ts`) and the session's own: `propose_plan` records the plan and the branch name, `start_build` starts the build, `tell_builder` passes the member's words (and the files of their latest message) to the builder.
 
-Which tools a turn may call, and the system prompt, depend on the session's phase (`backend/arch-planner/src/prompts.ts`), which the object syncs to its clients as state. While planning, the prompt carries [app-product-guide.md](app-product-guide.md) and [app-architecture.md](app-architecture.md) in full, as they were when the Worker was built. The browser side (`frontend/build`) is the Think chat client, with `useAgentToolEvents` for the runs.
+Which tools a turn may call, and the system prompt, depend on the session's phase (`backend/arch-planner/src/prompts.ts`), which the object syncs to its clients as state. While planning, the prompt carries the published docs (`backend/commons/src/product-guide.ts`: the pages under `docs/application`, `docs/management` and `docs/troubleshooting`, and `docs/builds.md`) and [app-architecture.md](app-architecture.md) in full, as they were when the Worker was built. The browser side (`frontend/build`) is the Think chat client, with `useAgentToolEvents` for the runs.
 
 ### Runs
 
