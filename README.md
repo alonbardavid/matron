@@ -20,8 +20,9 @@ It uses:
 
 ![Matron's architecture: the main Worker's router sends a request to main or to a branch's Preview Worker, each with its own D1](docs/architecture.svg)
 
+Documentation for the app can be found in [the docs](https://alonbardavid.github.io/matron/).    
 The baseline of how self-releasing apps work can be found in [self-releasing-guide](https://github.com/cloudflare/self-releasing-guide).    
-Other docs can be found in [docs](docs).
+Code architecture and related docs can be found in [app architecture](docs/app-architecture.md), [router architecture](docs/router-architecture.md) and [deployment](docs/deployment.md).
 
 ## Requirements
 
@@ -48,7 +49,7 @@ Installing Matron means deploying it once from your machine. After that the app 
    ```
 
 3. Create a Cloudflare API token for the app itself at <https://dash.cloudflare.com/profile/api-tokens>
-   with the permissions listed in [docs/deployment.md](docs/deployment.md#before-the-first-deploy),
+   with the permissions listed in [Configuring Cloudflare](docs/administration/configuring-cloudflare.md#api-token),
    and export it for the first deploy:
 
    ```sh

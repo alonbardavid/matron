@@ -1,9 +1,9 @@
 /** The planner's prompts, one system prompt per phase of the session, from the templates under prompts/. */
+import { productGuide } from "@backend/commons/product-guide";
 import { renderTemplate } from "@backend/commons/template";
 import type { BuildPhase } from "@shared/contract/arch/sessions";
 import { BUILDER_SAYS } from "@shared/contract/arch/sessions";
 import appArchitecture from "../../../docs/app-architecture.md?raw";
-import productGuide from "../../../docs/app-product-guide.md?raw";
 import building from "../prompts/building.md?raw";
 import closed from "../prompts/closed.md?raw";
 import planning from "../prompts/planning.md?raw";
@@ -20,7 +20,7 @@ function phaseInstructions(phase: BuildPhase): string {
       // The planner always needs both documents, so they are part of its prompt
       // and not something it is told to read.
       return renderTemplate(planning, {
-        productGuide: productGuide.trim(),
+        productGuide,
         appArchitecture: appArchitecture.trim(),
       });
     case "closed":

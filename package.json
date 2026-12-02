@@ -16,6 +16,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
+    "docs:preview": "docker run --rm --platform linux/amd64 -v \"$PWD\":/github/workspace -e GITHUB_WORKSPACE=/github/workspace -e INPUT_SOURCE=docs -e INPUT_DESTINATION=.docs-site/matron ghcr.io/actions/jekyll-build-pages:v1.0.13 && python3 -m http.server 4000 -d .docs-site",
     "test": "pnpm --filter tests test",
     "db:new": "node scripts/new-migration.mjs",
     "db:migrate": "pnpm --filter @app/backend exec wrangler d1 migrations apply DB --local",

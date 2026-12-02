@@ -11,23 +11,15 @@ parts fit together is in [router-architecture.md](router-architecture.md).
 
 ## Before the first deploy
 
-1. Install Docker and start it (the builder image is built locally; see Limitations).
-2. Log wrangler in to the account: `pnpm --filter @app/backend exec wrangler login`. The deploy
-   runs with this login: it creates the database, the bucket, the Artifacts repository and the
-   builder image, which the Worker's own token is not allowed to. If the login sees several
-   accounts, also `export CLOUDFLARE_ACCOUNT_ID=...`.
-3. Create the Worker's API token at <https://dash.cloudflare.com/profile/api-tokens>, with only
-   what the app itself does through Cloudflare's API (see The Worker's token).
-4. `export WORKER_API_TOKEN=...` for the first deploy. The script stores it on the Worker as the
-   secret `CLOUDFLARE_API_TOKEN`, and a later deploy leaves it alone unless the variable is set
-   again. Without it the app runs but cannot build until a deploy is given one.
-5. Fund the AI Gateway: the planner and the coding agent call Claude through the account's
-   `default` gateway with the Worker's token. AI Gateway creates that gateway on its first authenticated
-   request; it must hold the provider credentials. In the dashboard (AI → AI Gateway → `default`)
-   enable Unified Billing, or store an Anthropic key under Provider Keys (BYOK). There is no
-   Anthropic key on the Worker.
-6. Commit your work, on any branch: the deploy refuses a dirty tree, and the commit it deploys
-   becomes `main` in the Artifacts repository, with its history.
+The steps are in [Installation](overview/installation.md); the Worker's token and the AI
+Gateway are in [Configuring Cloudflare](administration/configuring-cloudflare.md). Beyond them:
+
+- The deploy runs with wrangler's login because it creates the database, the bucket, the
+  Artifacts repository and the builder image, which the Worker's own token is not allowed to.
+- The script stores `WORKER_API_TOKEN` on the Worker as the secret `CLOUDFLARE_API_TOKEN`, and a
+  later deploy leaves it alone unless the variable is set again.
+- The deploy refuses a dirty tree, and the commit it deploys becomes `main` in the Artifacts
+  repository, with its history. Commit your work first, on any branch.
 
 A `CLOUDFLARE_API_TOKEN` in the shell takes the login's place, for a deploy from a machine that
 cannot log in. That token needs the Worker's permissions and Account / Artifacts / Edit, Account /
@@ -38,15 +30,8 @@ keeps unless `WORKER_API_TOKEN` names another.
 
 The token is stored on the Worker on purpose. The router reaches the models, sets the household
 secrets and reads Troubleshooting with it, and hands it to the builder container, which creates
-branch databases and deploys Previews and production with it. Keep it to these permissions:
-
-| Permission                          | Used by                      | For                                                                                                                                                                             |
-| ----------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Account / Workers Scripts / Edit    | Builder, router              | The builder deploys Previews and production; App settings set the household secrets. Without it every `wrangler preview` is refused with "No access to the specified resource". |
-| Account / D1 / Edit                 | Builder, router              | The builder creates, fills, migrates and deletes a branch's database, and restores production's on a revert. Troubleshooting lists databases and deletes them.                  |
-| Account / AI Gateway / Run          | Router, application, builder | Every call to a model: the planner, the review, the assistant and the coding agent.                                                                                             |
-| Account / Workers Containers / Edit | Builder, router              | A production deploy applies the builder container's settings. Troubleshooting lists the containers.                                                                             |
-| Account / Workers R2 Storage / Edit | Builder                      | Deleting a branch deletes its files. Without it they stay in the bucket and the rest of the cleanup goes on.                                                                    |
+branch databases and deploys Previews and production with it. Its permissions are listed in
+[Configuring Cloudflare](administration/configuring-cloudflare.md#api-token).
 
 ## Deploying again
 
